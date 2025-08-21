@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resistance 1Ø1 — Start Resistance Training at Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Lato:wght@300;400;700&family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg: #0E3840;
+  --bg-alt:#0B2E34;
+  --panel:#163E46;
+  --text:#FFFFFF;
+  --muted:#C9D8DD;
+  --blue:#38A7FF;
+  --gold:#F3C541;
+  --green:#49d28d;
+  --shadow: 0 12px 30px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(180deg,var(--bg) 0%, #0C343B 100%);color:var(--text)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px, 92%); margin-inline:auto}
+
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(120%) blur(8px);
+  background:rgba(11,46,52,.7); border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{display:flex; align-items:center; justify-content:center; gap:16px; padding:12px 0;}
+.brand h1{margin:0; font-family:Montserrat, system-ui; font-weight:900; letter-spacing:.02em; font-size:clamp(1.8rem, 4.5vw, 3rem); text-align:center}
+.brand .mark{font-family:"Fira Code", monospace; font-weight:700; letter-spacing:.02em; color:var(--blue)}
+
+.hero{
+  padding: clamp(48px, 6vw, 80px) 0 18px;
+  position:relative; text-align:left;
+}
+.hero .title{
+  font-family:Montserrat, system-ui; text-transform:uppercase; letter-spacing:.04em;
+  font-size: clamp(36px, 6vw, 64px); margin:0; line-height:1;
+}
+.hero .title .mark{font-family:"Fira Code", monospace; color:var(--blue)}
+.hero .sub{
+  margin:18px 0 6px; font-family:Montserrat; font-weight:800; font-size: clamp(18px, 2.2vw, 28px); letter-spacing:.02em;
+}
+.hero .strap{color:var(--muted); font-weight:700; letter-spacing:.04em}
+
+/* Keep spacing where badges were, but hide badges */
+.badges{display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; min-height:44px; visibility:hidden}
+
+.pillars{
+  display:grid; gap:18px; grid-template-columns:repeat(3,1fr);
+  margin:32px auto 12px;
+}
+.card{
+  background:linear-gradient(180deg,var(--panel), #11363D);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px; padding:20px;
+  box-shadow:var(--shadow);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.35) }
+.card h3{
+  margin:0 0 12px; font-family:Montserrat; font-size:1.15rem; letter-spacing:.07em
+}
+.card h3 .dot{color:var(--gold)}
+.list{display:grid; gap:10px; margin:0; padding:0; list-style:none}
+.item{display:flex; gap:10px; align-items:flex-start}
+.tick{width:18px; height:18px; border-radius:50%; background:linear-gradient(180deg,#42d787,#29b96b); display:grid; place-items:center; margin-top:2px; box-shadow:0 3px 12px rgba(73,210,141,.28)}
+.tick svg{width:12px; height:12px; color:#093e2a}
+
+.section-title{
+  margin:34px 0 12px; font-family:Montserrat; letter-spacing:.08em; text-transform:uppercase;
+  font-size: clamp(24px, 3.6vw, 36px);
+}
+
+.finance{
+  margin:20px 0 26px; display:flex; align-items:center; gap:10px; color:var(--muted); font-weight:700
+}
+.switch{position:relative; width:58px; height:30px}
+.switch input{opacity:0; width:0; height:0}
+.slider{position:absolute; inset:0; background:#29464C; border-radius:999px; cursor:pointer; transition:.2s}
+.slider:before{content:""; position:absolute; height:22px; width:22px; left:4px; top:4px; background:#fff; border-radius:50%; transition:.2s}
+input:checked + .slider{background:#1f8fe6}
+input:checked + .slider:before{ transform:translateX(28px) }
+
+.pricing{
+  display:grid; gap:18px; grid-template-columns:repeat(4,1fr);
+}
+.tier{
+  position:relative;
+  border-radius:18px; padding:18px; overflow:hidden;
+  background:linear-gradient(180deg,var(--panel), #0f3036);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:var(--shadow);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.tier:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.35) }
+.tier h4{margin:0 0 6px; font-family:Montserrat; font-size:1.15rem; letter-spacing:.06em}
+.tier.lite h4{color:#E7EEF1}
+.tier.base h4{color:var(--blue)}
+.tier.plus h4{color:var(--gold)}
+.tier.ultra h4{color:#9BFFCE}
+.price{font-family:Montserrat; font-weight:900; font-size:1.8rem; margin:8px 0 12px}
+.price small{font-size:.9rem; color:var(--muted); font-weight:700}
+.features{list-style:none; margin:0; padding:0; display:grid; gap:8px; color:var(--muted); font-weight:700}
+.features li strong{color:var(--text)}
+.cta-block{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.btn{background:var(--gold); color:#182024; padding:.7rem .9rem; border-radius:12px; font-weight:900; border:none; cursor:pointer; box-shadow:var(--shadow)}
+.btn.alt{background:transparent; border:1px solid rgba(255,255,255,.2); color:var(--text)}
+.btn:active{transform:translateY(1px)}
+.note{margin-top:8px; font-size:.85rem; color:var(--muted)}
+
+/* Modal (What's included) */
+.modal{position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:100}
+.modal.open{display:flex}
+.modal-card{
+  width:min(820px, 95vw);
+  background:linear-gradient(180deg,var(--panel), #0f3036);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px; padding:20px 20px 16px; box-shadow:var(--shadow);
+}
+.modal-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px}
+.modal-head h4{margin:0; font-family:Montserrat; letter-spacing:.06em}
+.modal-close{background:transparent; color:var(--text); font-weight:900; border:1px solid rgba(255,255,255,.25); border-radius:10px; padding:6px 10px; cursor:pointer}
+.modal-body{color:var(--muted); font-weight:700; max-height:60vh; overflow:auto}
+.modal-body h5{margin:12px 0 6px; color:var(--text); font-family:Montserrat}
+.modal-body ul{margin:0 0 12px 18px}
+
+.compare-wrap{margin-top:28px}
+.compare-title{font-family:Montserrat; font-size:clamp(26px,4vw,40px); letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px}
+.compare{border:1px solid rgba(255,255,255,.08); border-radius:18px; overflow:auto; background:rgba(255,255,255,.02)}
+table{width:100%; border-collapse:collapse; font-weight:700}
+th,td{padding:12px 14px; text-align:left; border-bottom:1px solid rgba(255,255,255,.06)}
+th{font-family:Montserrat; letter-spacing:.06em; color:var(--muted)}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+
+/* Our Programmes — UPDATED to centered panel (no phone artwork) */
+
+.programmes {
+  margin: 40px 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;   /* keep horizontally centered at any zoom */
+}
+
+.programmes .panel {
+  max-width: 980px;
+  width: 92%;
+  background: linear-gradient(180deg,#11363D,#0f3036);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.35);
+  padding: 24px 26px;
+  text-align: center;
+  margin: 0 auto;            /* guarantees center even without flex */
+}
+
+.programmes .panel h3{
+  margin:10px 0 8px;
+  font-family:Montserrat; font-size:clamp(28px,4.2vw,40px); letter-spacing:.06em; text-transform:uppercase;
+}
+.programmes .panel .kicker{
+  color:var(--gold); font-weight:900; font-family:Montserrat; margin:6px 0 12px;
+}
+.programmes .panel p{
+  color:var(--muted); font-weight:700; line-height:1.8; font-size: clamp(16px, 2vw, 18px);
+  max-width:860px; margin:12px auto;
+}
+.programmes .panel .hl-g{ color:var(--green); font-weight:900 }
+.programmes .panel .hl-y{ color:var(--gold); font-weight:900 }
+
+/* FAQs centered */
+.faq{margin:34px auto 70px; display:grid; gap:12px; max-width:900px}
+.q{background:linear-gradient(180deg,var(--panel), #0f3036); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px}
+.q summary{list-style:none; cursor:pointer; font-weight:800; font-family:Montserrat; letter-spacing:.04em; text-align:center}
+.q summary::-webkit-details-marker{display:none}
+.q p{color:var(--muted); margin:10px 0 0; font-weight:700; text-align:center}
+
+/* Contact */
+.contact{padding:30px 0 60px; text-align:center}
+.contact a{font-weight:900; background:var(--gold); color:#182024; padding:.85rem 1.1rem; border-radius:12px; display:inline-block; box-shadow:var(--shadow)}
+
+footer{padding:20px 0 40px; color:var(--muted); border-top:1px solid rgba(255,255,255,.08)}
+footer .brandline{font-family:Montserrat; font-weight:900; letter-spacing:.08em; text-align:center}
+footer p{text-align:center}
+
+/* Responsive */
+@media (max-width:980px){
+  .pillars{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .pricing{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <h1>RESISTANCE <span class="mark">1Ø1</span></h1>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <h2 class="title">Start Resistance Training <span style="color:var(--gold)">At Home</span></h2>
+  <div class="sub">With the <span style="color:var(--gold)">Right Kit</span> and the <span style="color:var(--gold)">Right Plan</span></div>
+  <div class="strap">Simple, sustainable, effective — equipment delivered, a plan that teaches you, and accountability to stick with it.</div>
+  <div class="badges"><!-- spacing placeholder --></div>
+</section>
+
+<section class="container">
+  <div class="pillars">
+    <div class="card">
+      <h3>SIMPLE <span class="dot">•</span></h3>
+      <ul class="list">
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Right equipment</strong> delivered</span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Step-by-step <strong>video guides</strong></span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Clear plan</strong> that teaches, not just tells</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>EFFECTIVE <span class="dot">•</span></h3>
+      <ul class="list">
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Progressive overload</strong></span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Progress tracking</strong> built in</span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Proven programme</strong></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>SUSTAINABLE <span class="dot">•</span></h3>
+      <ul class="list">
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Fortnightly check-in</strong> (WhatsApp)</span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Habit forming</strong> structure</span></li>
+        <li class="item"><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Fits busy schedules</strong> (30-min sessions)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="pricing">
+  <h3 class="section-title">Choose your package</h3>
+  <div class="finance">
+    <span>Pay in full</span>
+    <label class="switch"><input id="finToggle" type="checkbox" /><span class="slider"></span></label>
+    <span>Split payments (½ upfront + 6 months)</span>
+  </div>
+
+  <div class="pricing">
+    <div class="tier lite" data-tier="Lite" data-upfront="224" data-month="37" data-full="449">
+      <h4>LITE</h4>
+      <div class="price"><span class="full">£449</span><span class="split" style="display:none">£224 upfront<br><small>then £37/mo × 6</small></span></div>
+      <ul class="features">
+        <li><strong>All equipment</strong></li>
+        <li>Adjustable dumbbells <strong>up to 25kg</strong></li>
+        <li><strong>3-day</strong> programme</li>
+        <li><strong>3-month</strong> check-ins</li>
+        <li>Video library</li>
+      </ul>
+      <div class="cta-block">
+        <button class="btn start">Get started</button>
+        <button class="btn alt more">What’s included</button>
+      </div>
+    </div>
+
+    <div class="tier base" data-tier="Base" data-upfront="288" data-month="48" data-full="575">
+      <h4>BASE</h4>
+      <div class="price"><span class="full">£575</span><span class="split" style="display:none">£288 upfront<br><small>then £48/mo × 6</small></span></div>
+      <ul class="features">
+        <li><strong>All equipment</strong></li>
+        <li>Adjustable dumbbells <strong>up to 40kg</strong></li>
+        <li><strong>3-day</strong> programme</li>
+        <li><strong>6-month</strong> check-ins</li>
+        <li>Video library</li>
+        <li><em>How & Why</em> training book</li>
+        <li>Habit tracker</li>
+      </ul>
+      <div class="cta-block">
+        <button class="btn start">Get started</button>
+        <button class="btn alt more">What’s included</button>
+      </div>
+    </div>
+
+    <div class="tier plus" data-tier="Plus" data-upfront="338" data-month="56" data-full="675">
+      <h4>PLUS</h4>
+      <div class="price"><span class="full">£675</span><span class="split" style="display:none">£338 upfront<br><small>then £56/mo × 6</small></span></div>
+      <ul class="features">
+        <li><strong>All equipment</strong></li>
+        <li>Adjustable dumbbells <strong>up to 40kg</strong></li>
+        <li>+ TRX</li>
+        <li><strong>4-day</strong> programme</li>
+        <li><strong>9-month</strong> check-ins</li>
+        <li>Video library</li>
+        <li><em>How & Why</em> training book</li>
+        <li>Habit tracker</li>
+      </ul>
+      <div class="cta-block">
+        <button class="btn start">Get started</button>
+        <button class="btn alt more">What’s included</button>
+      </div>
+    </div>
+
+    <div class="tier ultra" data-tier="Ultra" data-upfront="338" data-month="56" data-full="675">
+      <h4>ULTRA</h4>
+      <div class="price"><span class="full">£675 <small>+ £35/mo</small></span>
+        <span class="split" style="display:none">£338 upfront<br><small>then £56/mo × 6 + £35/mo coaching</small></span></div>
+      <ul class="features">
+        <li><strong>Everything in PLUS</strong></li>
+        <li><strong>Weekly coaching</strong> & session review</li>
+        <li>Ongoing programme tweaks</li>
+        <li>Priority WhatsApp support</li>
+      </ul>
+      <div class="cta-block">
+        <button class="btn start">Get started</button>
+        <button class="btn alt more">How Ultra works</button>
+      </div>
+      <div class="note">Ultra adds ongoing accountability (£35/mo). Cancel anytime after 3 months.</div>
+    </div>
+  </div>
+
+  <div class="compare-wrap">
+    <h3 class="compare-title">Compare the tiers</h3>
+    <div class="compare" aria-label="Feature comparison">
+      <table>
+        <thead>
+          <tr>
+            <th>Detail</th>
+            <th>Lite</th>
+            <th>Base</th>
+            <th>Plus</th>
+            <th>Ultra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Adjustable dumbbells</td><td>Up to 25kg</td><td>Up to 40kg</td><td>Up to 40kg</td><td>Up to 40kg</td></tr>
+          <tr><td>Bench</td><td>Adjustable</td><td>Adjustable</td><td>Adjustable</td><td>Adjustable</td></tr>
+          <tr><td>Resistance bands</td><td>Set (light–heavy)</td><td>Set (light–heavy)</td><td>Set (light–heavy)</td><td>Set (light–heavy)</td></tr>
+          <tr><td>Kettlebells</td><td>—</td><td>2 × kettlebells</td><td>2 × kettlebells</td><td>2 × kettlebells</td></tr>
+          <tr><td>Pull-up bar</td><td>Door-mounted</td><td>Door-mounted</td><td>Door-mounted</td><td>Door-mounted</td></tr>
+          <tr><td>Yoga mat</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+          <tr><td>TRX</td><td>—</td><td>—</td><td>Included</td><td>Included</td></tr>
+          <tr><td>Programme</td><td>3-day</td><td>3-day</td><td>4-day</td><td>4-day (ongoing tweaks)</td></tr>
+          <tr><td>Check-ins</td><td>3 months (fortnightly)</td><td>6 months (fortnightly)</td><td>9 months (fortnightly)</td><td>Weekly (ongoing)</td></tr>
+          <tr><td>Video library</td><td>✔︎</td><td>✔︎</td><td>✔︎</td><td>✔︎</td></tr>
+          <tr><td>Training book</td><td>—</td><td>Included</td><td>Included</td><td>Included</td></tr>
+          <tr><td>Habit tracker</td><td>—</td><td>Included</td><td>Included</td><td>Included</td></tr>
+          <tr><td>Priority support</td><td>—</td><td>—</td><td>—</td><td>Priority WhatsApp</td></tr>
+          <tr><td>Finance option</td><td>£224 + £37×6</td><td>£288 + £48×6</td><td>£338 + £56×6</td><td>Same as Plus + £35/mo coaching</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- OUR PROGRAMMES: centered card version -->
+<section class="container programmes">
+  <div class="panel">
+    <h3>OUR PROGRAMMES</h3>
+    <div class="kicker">Science‑backed. Simple. Scalable.</div>
+    <p>Our plans focus on <span class="hl-g">fundamental movements</span> that deliver maximum results in minimal time. Each session is <span class="hl-g">joint‑friendly</span> and <span class="hl-g">time‑efficient</span>, designed for ~30 minutes so you can be consistent.</p>
+    <p>The programme is built to <span class="hl-y">teach you how to train</span> — not just tell you what to do. Your Excel plan adapts automatically based on last session performance to guide <span class="hl-g">progressive overload</span> with clear targets.</p>
+    <p>As your strength and experience grow, your plan scales with you: more load, smarter volume, and clear cues so you always know <span class="hl-y">what’s next</span>.</p>
+  </div>
+</section>
+
+<section class="faq container">
+  <h3 class="section-title" style="text-align:center">FAQs</h3>
+  <details class="q"><summary>Who is this for?</summary><p>Middle-aged beginners who want a simple, joint-friendly plan and a complete kit delivered to their door—no public gym required.</p></details>
+  <details class="q"><summary>What space do I need?</summary><p>About the size of a yoga mat. Everything stores compactly.</p></details>
+  <details class="q"><summary>How do the check-ins work?</summary><p>Quick WhatsApp accountability messages—no lengthy calls. We keep you consistent and adjust when needed.</p></details>
+  <details class="q"><summary>Do you offer split payments?</summary><p>Yes. Toggle “Split payments” above to see the breakdown for each tier (½ upfront + 6 months).</p></details>
+</section>
+
+<section class="contact container">
+  <h3 class="section-title" style="margin-bottom:10px">Contact now</h3>
+  <p style="color:var(--muted); font-weight:700; margin-top:-8px">WhatsApp: <strong>07385 031418</strong></p>
+  <a id="contactBtn" href="#">Message on WhatsApp</a>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brandline">RESISTANCE 1Ø1</div>
+    <p>© <span id="y"></span> Resistance 1Ø1. Simple. Sustainable. Effective.</p>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h4 id="modalTitle">What’s included</h4>
+      <button class="modal-close" id="modalClose">Close</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+// Finance toggle (init on load)
+const toggle = document.getElementById('finToggle');
+const tiers = [...document.querySelectorAll('.tier')];
+function updatePrices(){
+  tiers.forEach(card=>{
+    const full = card.querySelector('.price .full');
+    const split = card.querySelector('.price .split');
+    if(toggle && toggle.checked){ full.style.display='none'; split.style.display='inline-block'; }
+    else { full.style.display='inline-block'; split.style.display='none'; }
+  });
+}
+if(toggle){ toggle.addEventListener('change', updatePrices); updatePrices(); }
+
+// WhatsApp get started buttons
+const phoneIntl = '447385031418';
+function linkFor(tier){ return `https://wa.me/${phoneIntl}?text=${encodeURIComponent("I'm interested in the " + tier + " tier.")}`; }
+document.querySelectorAll('.start').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const card = e.target.closest('.tier');
+    const tier = card.getAttribute('data-tier');
+    window.location.href = linkFor(tier);
+  });
+});
+// Contact button
+document.getElementById('contactBtn').href = linkFor('');
+
+// Modal logic (What's included)
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+
+const details = {
+  'Lite': {
+    bullets: [
+      'Adjustable bench',
+      'Adjustable dumbbells up to 25kg (pair)',
+      'Resistance bands set (light, medium, heavy)',
+      'Door-mounted pull-up bar',
+      'Yoga mat',
+      'Smart 3-day programme (Excel) with auto progression',
+      'Fortnightly WhatsApp check-ins for 3 months',
+      'Full video library access'
+    ]
+  },
+  'Base': {
+    bullets: [
+      'Adjustable bench',
+      'Adjustable dumbbells up to 40kg (pair)',
+      '2 × kettlebells',
+      'Resistance bands set (light, medium, heavy)',
+      'Door-mounted pull-up bar',
+      'Yoga mat',
+      'Smart 3-day programme (Excel) with auto progression',
+      'Fortnightly WhatsApp check-ins for 6 months',
+      'Full video library access',
+      '“How & Why” strength training book',
+      'Printable habit tracker'
+    ]
+  },
+  'Plus': {
+    bullets: [
+      'Adjustable bench',
+      'Adjustable dumbbells up to 40kg (pair)',
+      '2 × kettlebells',
+      'TRX suspension trainer',
+      'Resistance bands set (light, medium, heavy)',
+      'Door-mounted pull-up bar',
+      'Yoga mat',
+      'Smart 4-day programme (Excel) with auto progression',
+      'Fortnightly WhatsApp check-ins for 9 months',
+      'Full video library access',
+      '“How & Why” strength training book',
+      'Printable habit tracker'
+    ]
+  },
+  'Ultra': {
+    bullets: [
+      'Everything in PLUS',
+      'Weekly coaching & session review (ongoing)',
+      'Ongoing programme tweaks',
+      'Priority WhatsApp support'
+    ]
+  }
+};
+
+document.querySelectorAll('.more').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const card = e.target.closest('.tier');
+    const tier = card.getAttribute('data-tier') || 'Ultra';
+    modalTitle.textContent = `What’s included — ${tier}`;
+    const list = details[tier]?.bullets || [];
+    modalBody.innerHTML = `<h5>In the box</h5><ul>${list.map(li=>`<li>${li}</li>`).join('')}</ul>`
+      + `<h5>Split payments</h5><p>½ upfront then 6 monthly payments (see toggle above for amounts).</p>`;
+    modal.classList.add('open');
+  });
+});
+modalClose.addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open'); });
+</script>
+
+</body>
+</html>
