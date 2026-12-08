@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script>
+const p=new URLSearchParams(location.search);const names=(p.get('f')||'').split(',').filter(Boolean);
+(async()=>{try{const files=[];for(const n of names){const r=await fetch('https://raw.githubusercontent.com/kinsleigh2003-lgtm/Resistance-101/pb-slides-temp/'+n);const b=await r.blob();files.push(new File([b],n,{type:'image/jpeg'}));}
+parent.postMessage({pbFiles:files,pbTag:p.get('t')},'*');}catch(e){parent.postMessage({pbErr:String(e)},'*');}})();
+</script>
